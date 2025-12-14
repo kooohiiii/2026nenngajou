@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>あけおめ</title>
+<style>
+  body { margin:0; overflow:hidden; background:black; }
+  canvas { display:block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let x=100,y=100,vx=3,vy=3;
+let color="red";
+
+function randColor(){
+  return `hsl(${Math.random()*360},100%,60%)`;
+}
+
+function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle=color;
+  ctx.font="50px sans-serif";
+  ctx.fillText("あけおめ",x,y);
+
+  x+=vx; y+=vy;
+  if(x<0||x>canvas.width-200){vx*=-1;color=randColor();}
+  if(y<50||y>canvas.height){vy*=-1;color=randColor();}
+
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
